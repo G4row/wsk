@@ -10,7 +10,7 @@
   var HUBS = window.WHF_HUBS || [];
   var TOWNS = window.WHF_TOWNS || {};
   var KEY = 'wskt_whf_v1', GEO = 'wskt_whf_geo', GEO_TTL = 30 * 864e5;
-  var LANGS = ['hr', 'en', 'nl', 'pl'];
+  var LANGS = ['hr', 'en', 'nl', 'pl', 'pt', 'et', 'es', 'it'];
   var CATS = ['food', 'retail', 'ecom', '3pl', 'tech'];
   var CAT_COL = { food: '#00ff41', retail: '#e6ffec', ecom: '#b9a6ff', '3pl': '#ffd23f', tech: '#5fd0ff' };
   var STATUS = ['', 'want', 'applied', 'interview', 'offer', 'rejected'];

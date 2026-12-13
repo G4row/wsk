@@ -16,7 +16,8 @@
   var WSK_SHEETS = ['Settings', 'Clients', 'Racks', 'MasterData', 'Stock', 'Inbound', 'Orders', 'Outbound'];
   var FIN = { DONE: 1, PARTIAL: 1, NOTDONE: 1, FULL: 1 };
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  var LANGS = { wsk: ['en', 'nl', 'hr'], sector: ['en', 'nl', 'hr'], budget: ['en', 'nl', 'hr'], rep2: ['nl', 'en', 'pt', 'pl', 'hr'], whf: ['hr', 'en', 'nl', 'pl'], route: ['hr', 'en', 'nl', 'pl', 'pt', 'et', 'es', 'it'], heat: ['en', 'nl', 'hr'] };
+  var ALL = ['hr', 'en', 'nl', 'pl', 'pt', 'et', 'es', 'it'];   // every module has all eight sign-in languages
+  var LANGS = { wsk: ALL, sector: ALL, budget: ALL, rep2: ALL, whf: ALL, route: ALL, heat: ALL };
 
   /* ---------- small helpers ---------- */
   function pad(n) { return String(n).padStart(2, '0'); }

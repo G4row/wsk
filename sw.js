@@ -1,6 +1,6 @@
 /* WSK Toolbox — service worker: the whole app works offline (e.g. at work without Wi-Fi).
    After changing any file, raise VERSION so phones pick up the new files. */
-var VERSION = 'wsk-toolbox-20';
+var VERSION = 'wsk-toolbox-21';
 var FILES = [
   './', './index.html', './hub.html', './manifest.json', './core/theme.css', './core/theme.graphite.css', './core/theme.paper.css', './core/i18n.js', './core/schema.js',
   './core/store.js', './core/apps.js', './core/bridge.js', './core/shell.js', './core/rain.js',

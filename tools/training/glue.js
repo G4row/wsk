@@ -10,7 +10,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var K = WSKApps.K, LANGS = WSKApps.LANGS.sector;     // en / nl / hr
+  var K = WSKApps.K, LANGS = WSKApps.LANGS.sector;     // all eight languages
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* blocked */ } }
   var lang = lsGet('wskt_lang');
@@ -39,7 +39,127 @@
       not_master: 'Ovo nije WSK master Excel (nijedan list nije poznat).', remove: 'Ukloni',
       start: 'Start', no_file: 'Bez Excela počinješ s novim, praznim master Excelom.', working: 'Učitavam…',
       note: 'Podaci ostaju u ovom pregledniku. Spremi ih preko ≡ → [SAVE EXCEL]: datoteka se takva otvara u WSK Toolboxu.',
-      cfg: 'Target, vrijeme i Excel log', skip: 'dodirni za preskok', site: 'WSK Training' }
+      cfg: 'Target, vrijeme i Excel log', skip: 'dodirni za preskok', site: 'WSK Training' },
+    pl: {
+      kicker: "WAREHOUSE_SWISS_KNIFE",
+      title: "Trening",
+      language: "Język",
+      name: "Twoje imię",
+      name_ph: "Imię",
+      name_err: "Wpisz swoje imię.",
+      excel: "Główny Excel",
+      pick: "Dotknij, aby wybrać główny Excel",
+      pick_hint: "Ten sam plik co w WSK Toolbox (WSK_master_… .xlsx)",
+      reading: "Czytam…",
+      read_ok: "Arkusze: {s} · Zadania Treningu: {n}",
+      read_last: "ostatnia zmiana: {d}",
+      read_err: "Nie można odczytać tego pliku. Wybierz .xlsx.",
+      not_master: "To nie jest główny Excel WSK (żaden z jego arkuszy nie jest znany).",
+      remove: "Usuń",
+      start: "Start",
+      no_file: "Bez Excela zaczynasz z nowym, pustym głównym Excelem.",
+      working: "Wczytuję…",
+      note: "Dane zostają w tej przeglądarce. Zapisz je przez ≡ → [SAVE EXCEL]: plik otwiera się w WSK Toolbox bez zmian.",
+      cfg: "Cel, czas i log Excela",
+      skip: "dotknij, aby pominąć",
+      site: "WSK Trening"
+    },
+    pt: {
+      kicker: "WAREHOUSE_SWISS_KNIFE",
+      title: "Treino",
+      language: "Idioma",
+      name: "O seu nome",
+      name_ph: "Nome",
+      name_err: "Introduza o seu nome.",
+      excel: "Excel principal",
+      pick: "Toque para escolher o Excel principal",
+      pick_hint: "O mesmo ficheiro que na WSK Toolbox (WSK_master_… .xlsx)",
+      reading: "A ler…",
+      read_ok: "Folhas: {s} · Tarefas do Treino: {n}",
+      read_last: "último turno: {d}",
+      read_err: "Não é possível ler este ficheiro. Escolha um .xlsx.",
+      not_master: "Este não é um Excel principal WSK (nenhuma das suas folhas é conhecida).",
+      remove: "Remover",
+      start: "Começar",
+      no_file: "Sem Excel começa com um Excel principal novo e vazio.",
+      working: "A carregar…",
+      note: "Os dados ficam neste navegador. Guarde-os com ≡ → [SAVE EXCEL]: o ficheiro abre na WSK Toolbox tal como está.",
+      cfg: "Objetivo, tempo e registo Excel",
+      skip: "toque para saltar",
+      site: "WSK Treino"
+    },
+    et: {
+      kicker: "WAREHOUSE_SWISS_KNIFE",
+      title: "Training",
+      language: "Keel",
+      name: "Sinu nimi",
+      name_ph: "Nimi",
+      name_err: "Sisesta oma nimi.",
+      excel: "Peamine Excel",
+      pick: "Puuduta, et valida peamine Excel",
+      pick_hint: "Sama fail mis WSK Toolboxis (WSK_master_… .xlsx)",
+      reading: "Loen…",
+      read_ok: "Lehed: {s} · Trainingu ülesanded: {n}",
+      read_last: "viimane vahetus: {d}",
+      read_err: "Seda faili ei saa lugeda. Vali .xlsx.",
+      not_master: "See pole WSK peamine Excel (ükski selle leht pole tuttav).",
+      remove: "Eemalda",
+      start: "Alusta",
+      no_file: "Ilma Excelita alustad uue, tühja peamise Exceliga.",
+      working: "Laadin…",
+      note: "Andmed jäävad sellesse brauserisse. Salvesta need ≡ → [SAVE EXCEL]: fail avaneb WSK Toolboxis muutmata kujul.",
+      cfg: "Eesmärk, aeg ja Exceli logi",
+      skip: "puuduta vahelejätmiseks",
+      site: "WSK Training"
+    },
+    es: {
+      kicker: "WAREHOUSE_SWISS_KNIFE",
+      title: "Training",
+      language: "Idioma",
+      name: "Tu nombre",
+      name_ph: "Nombre",
+      name_err: "Introduce tu nombre.",
+      excel: "Excel principal",
+      pick: "Toca para elegir el Excel principal",
+      pick_hint: "El mismo archivo que en WSK Toolbox (WSK_master_… .xlsx)",
+      reading: "Leyendo…",
+      read_ok: "Hojas: {s} · Tareas de Training: {n}",
+      read_last: "último turno: {d}",
+      read_err: "No se puede leer este archivo. Elige un .xlsx.",
+      not_master: "Este no es un Excel principal de WSK (no se reconoce ninguna de sus hojas).",
+      remove: "Quitar",
+      start: "Empezar",
+      no_file: "Sin Excel empiezas con un Excel principal nuevo y vacío.",
+      working: "Cargando…",
+      note: "Los datos se quedan en este navegador. Guárdalos con ≡ → [SAVE EXCEL]: el archivo se abre tal cual en WSK Toolbox.",
+      cfg: "Objetivo, tiempo y registro Excel",
+      skip: "toca para saltar",
+      site: "WSK Training"
+    },
+    it: {
+      kicker: "WAREHOUSE_SWISS_KNIFE",
+      title: "Training",
+      language: "Lingua",
+      name: "Il tuo nome",
+      name_ph: "Nome",
+      name_err: "Inserisci il tuo nome.",
+      excel: "Excel principale",
+      pick: "Tocca per scegliere l'Excel principale",
+      pick_hint: "Lo stesso file del WSK Toolbox (WSK_master_… .xlsx)",
+      reading: "Lettura…",
+      read_ok: "Fogli: {s} · Attività del Training: {n}",
+      read_last: "ultimo turno: {d}",
+      read_err: "Impossibile leggere questo file. Scegli un .xlsx.",
+      not_master: "Questo non è un Excel principale WSK (nessuno dei suoi fogli è riconosciuto).",
+      remove: "Rimuovi",
+      start: "Avvia",
+      no_file: "Senza Excel inizi con un Excel principale nuovo e vuoto.",
+      working: "Caricamento…",
+      note: "I dati restano in questo browser. Salvali con ≡ → [SAVE EXCEL]: il file si apre nel WSK Toolbox così com'è.",
+      cfg: "Obiettivo, tempo e registro Excel",
+      skip: "tocca per saltare",
+      site: "WSK Training"
+    }
   };
   function tx(k, v) {
     var s = (T[lang] && T[lang][k] != null) ? T[lang][k] : T.en[k];
@@ -57,6 +177,7 @@
     css('html.wskt-gate #scrHome,html.wskt-gate #scrApp,html.wskt-gate #toast{display:none!important}' +
       '#wsktLogin{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;padding:12px 0 20px}' +
       '#wsktLogin .lg-corner{display:flex;justify-content:flex-end;gap:8px;width:min(560px,calc(100% - 24px));margin:0 auto 12px}' +
+      '#wsktLogin .lang-row{grid-template-columns:repeat(4,minmax(0,1fr))}#wsktLogin .lang-row button:nth-child(4n+1){border-left:0}#wsktLogin .lang-row button:nth-child(n+5){border-top:1px solid var(--line)}' +
       '#wsktLogin .file-box .msg{margin:2px 0 0}');
     var parsed = null, busy = false, pickers = {};
     var corner = function () {                                   // the design button, top right of the sign-in
@@ -244,7 +365,7 @@
   function appTop() { var a = document.getElementById('scrApp'); return a && !a.hidden ? document.getElementById('topbar') : null; }
   document.addEventListener('DOMContentLoaded', function () {
     WSKMenu.mount(appTop, {
-      user: sess.user, site: tx('site'), langs: LANGS, themes: true,   // this file has en / nl / hr; ≡ → Design
+      user: sess.user, site: tx('site'), langs: LANGS, themes: true,   // all eight languages; ≡ → Design
       extra: { items: [{ label: tx('cfg'), run: function () { var w = document.querySelector('#topbar .who'); if (w) w.click(); } }] },
       onExit: function () { try { sessionStorage.removeItem('wskt_intro_sector'); } catch (e) { /* ignore */ } location.reload(); }
     });

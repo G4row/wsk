@@ -151,10 +151,40 @@
   var COMMON = {
     en: { src_main: 'Data: {f} (master workbook)', src_own: 'Data for this module: {f}', src_none: 'No master workbook loaded. Upload a file or sign in on the start page.', src_use_main: 'Use master workbook' },
     nl: { src_main: 'Gegevens: {f} (hoofdbestand)', src_own: 'Gegevens voor deze module: {f}', src_none: 'Geen hoofdbestand geladen. Upload een bestand of log in op de startpagina.', src_use_main: 'Hoofdbestand gebruiken' },
-    hr: { src_main: 'Podaci: {f} (glavni Excel)', src_own: 'Podaci za ovaj modul: {f}', src_none: 'Glavni Excel nije učitan. Učitajte datoteku ili se prijavite na početnoj stranici.', src_use_main: 'Koristi glavni Excel' }
+    hr: { src_main: 'Podaci: {f} (glavni Excel)', src_own: 'Podaci za ovaj modul: {f}', src_none: 'Glavni Excel nije učitan. Učitajte datoteku ili se prijavite na početnoj stranici.', src_use_main: 'Koristi glavni Excel' },
+    pl: {
+      src_main: "Dane: {f} (główny Excel)",
+      src_own: "Dane tego modułu: {f}",
+      src_none: "Nie wczytano głównego Excela. Wczytaj plik albo zaloguj się na stronie startowej.",
+      src_use_main: "Użyj głównego Excela"
+    },
+    pt: {
+      src_main: "Dados: {f} (Excel principal)",
+      src_own: "Dados deste módulo: {f}",
+      src_none: "Nenhum Excel principal carregado. Carregue um ficheiro ou inicie sessão na página inicial.",
+      src_use_main: "Usar Excel principal"
+    },
+    et: {
+      src_main: "Andmed: {f} (peamine Excel)",
+      src_own: "Selle mooduli andmed: {f}",
+      src_none: "Peamist Excelit pole laaditud. Laadi fail või logi avalehel sisse.",
+      src_use_main: "Kasuta peamist Excelit"
+    },
+    es: {
+      src_main: "Datos: {f} (Excel principal)",
+      src_own: "Datos de este módulo: {f}",
+      src_none: "No hay ningún Excel principal cargado. Sube un archivo o inicia sesión en la página de inicio.",
+      src_use_main: "Usar Excel principal"
+    },
+    it: {
+      src_main: "Dati: {f} (Excel principale)",
+      src_own: "Dati di questo modulo: {f}",
+      src_none: "Nessun Excel principale caricato. Carica un file o accedi dalla pagina iniziale.",
+      src_use_main: "Usa Excel principale"
+    }
   };
   if (window.PAGE_I18N) {
-    ['en', 'nl', 'hr'].forEach(function (l) {
+    Object.keys(COMMON).forEach(function (l) {
       window.PAGE_I18N[l] = window.PAGE_I18N[l] || {};
       Object.keys(COMMON[l]).forEach(function (k) { if (!(k in window.PAGE_I18N[l])) window.PAGE_I18N[l][k] = COMMON[l][k]; });
     });

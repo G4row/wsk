@@ -3,7 +3,7 @@
   'use strict';
   const S = window.WStore;
   const I18N = window.WSK_I18N;
-  const LANGS = [['nl', 'Nederlands', 'NL', 'nl-NL'], ['en', 'English', 'EN', 'en-GB'], ['pt', 'Português', 'PT', 'pt-PT'], ['pl', 'Polski', 'PL', 'pl-PL'], ['hr', 'Hrvatski', 'HR', 'hr-HR']];
+  const LANGS = [['nl', 'Nederlands', 'NL', 'nl-NL'], ['en', 'English', 'EN', 'en-GB'], ['pt', 'Português', 'PT', 'pt-PT'], ['pl', 'Polski', 'PL', 'pl-PL'], ['hr', 'Hrvatski', 'HR', 'hr-HR'], ['et', 'Eesti', 'ET', 'et-EE'], ['es', 'Español', 'ES', 'es-ES'], ['it', 'Italiano', 'IT', 'it-IT']];
   const ROLES = ['picking', 'replenishment', 'analytics'];
   const LOC_RE = /^D\d{2}-[A-Z0-9]+(?:-[A-Z0-9]+)*$/;
   const M = 60000;

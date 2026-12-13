@@ -2,20 +2,20 @@
    Warehouse Swiss Knife — shared language + navigation
    ---------------------------------------------------------------------
    Every page loads this file in <head>:  <script src="i18n.js"></script>
-   and defines its own texts in  window.PAGE_I18N = { en:{}, nl:{}, hr:{} }
+   and defines its own texts in  window.PAGE_I18N = { en:{}, nl:{}, hr:{}, pl:{}, pt:{}, et:{}, es:{}, it:{} }
 
    Markup attributes:
      data-i18n="key"               -> textContent
      data-i18n-placeholder="key"   -> placeholder
      data-i18n-title="key"         -> title
      data-i18n-aria="key"          -> aria-label
-     data-lang-switcher            -> EN / NL / HR buttons are built here
+     data-lang-switcher            -> one button per language is built here
      data-nav                      -> bottom navigation is built here
      <body data-page="mod">        -> marks the active nav item
 
    In JavaScript:
      WSK.t('key', {n: 5})          -> translated text, {n} replaced
-     WSK.getLang()                 -> 'en' | 'nl' | 'hr'
+     WSK.getLang()                 -> 'en' | 'nl' | 'hr' | 'pl' | 'pt' | 'et' | 'es' | 'it'
      WSK.esc(text)                 -> HTML-escaped text for innerHTML
      document.addEventListener('wsk:langchange', fn)  -> re-render dynamic parts
 
@@ -25,7 +25,7 @@
 (function () {
   'use strict';
 
-  var LANGS = ['en', 'nl', 'hr'];
+  var LANGS = ['en', 'nl', 'hr', 'pl', 'pt', 'et', 'es', 'it'];
   var STORE_KEY = window.WSKT_EMBED ? 'wskt_wsk_lang' : 'appLang';   // WSK Toolbox copy: language comes from the toolbox sign-in
 
   var COMMON = {
@@ -70,6 +70,136 @@
       excel_loaded: 'Učitano {n} redaka iz Excela.',
       excel_error: 'Datoteku nije moguće pročitati. Provjerite je li ispravna Excel ili CSV datoteka.',
       xlsx_missing: 'Excel biblioteka (xlsx.full.min.js) nije učitana.'
+    },
+    pl: {
+      brand_sub: "Narzędzia do operacji magazynowych",
+      lang_label: "Język",
+      nav_label: "Narzędzia",
+      nav_menu: "Menu",
+      nav_picking: "Kompletacja",
+      nav_form: "Lista kontrolna",
+      nav_abc: "ABC",
+      nav_inventory: "Zapasy",
+      nav_locations: "Lokalizacje",
+      nav_layout: "Układ",
+      nav_qr: "QR / Kod kreskowy",
+      nav_inbound: "Przyjęcia",
+      nav_outbound: "Wydania",
+      nav_mod: "MOD",
+      nav_timer: "Stoper",
+      remove: "Usuń",
+      close: "Zamknij",
+      no_rows: "Brak wpisów.",
+      choose_file: "Wybierz plik",
+      no_file: "Nie wybrano pliku",
+      install_app: "Zainstaluj aplikację",
+      excel_loaded: "Wczytano {n} wierszy z Excela.",
+      excel_error: "Nie można odczytać tego pliku. Sprawdź, czy to poprawny plik Excel lub CSV.",
+      xlsx_missing: "Nie udało się wczytać biblioteki Excel (xlsx.full.min.js)."
+    },
+    pt: {
+      brand_sub: "Ferramentas para operações de armazém",
+      lang_label: "Idioma",
+      nav_label: "Ferramentas",
+      nav_menu: "Menu",
+      nav_picking: "Separação",
+      nav_form: "Lista de verificação",
+      nav_abc: "ABC",
+      nav_inventory: "Inventário",
+      nav_locations: "Localizações",
+      nav_layout: "Layout",
+      nav_qr: "QR / Código de barras",
+      nav_inbound: "Receção",
+      nav_outbound: "Expedição",
+      nav_mod: "MOD",
+      nav_timer: "Cronómetro",
+      remove: "Remover",
+      close: "Fechar",
+      no_rows: "Ainda sem registos.",
+      choose_file: "Escolher ficheiro",
+      no_file: "Nenhum ficheiro escolhido",
+      install_app: "Instalar aplicação",
+      excel_loaded: "{n} linhas carregadas do Excel.",
+      excel_error: "Não foi possível ler este ficheiro. Verifique se é um ficheiro Excel ou CSV válido.",
+      xlsx_missing: "Não foi possível carregar a biblioteca Excel (xlsx.full.min.js)."
+    },
+    et: {
+      brand_sub: "Laotööde tööriistad",
+      lang_label: "Keel",
+      nav_label: "Tööriistad",
+      nav_menu: "Menüü",
+      nav_picking: "Komplekteerimine",
+      nav_form: "Kontrollnimekiri",
+      nav_abc: "ABC",
+      nav_inventory: "Laoseis",
+      nav_locations: "Asukohad",
+      nav_layout: "Paigutus",
+      nav_qr: "QR / Vöötkood",
+      nav_inbound: "Vastuvõtt",
+      nav_outbound: "Väljastus",
+      nav_mod: "MOD",
+      nav_timer: "Stopper",
+      remove: "Eemalda",
+      close: "Sulge",
+      no_rows: "Kirjeid veel pole.",
+      choose_file: "Vali fail",
+      no_file: "Faili pole valitud",
+      install_app: "Paigalda rakendus",
+      excel_loaded: "Excelist laaditi {n} rida.",
+      excel_error: "Seda faili ei saa lugeda. Kontrolli, et see on korrektne Exceli või CSV-fail.",
+      xlsx_missing: "Exceli teeki (xlsx.full.min.js) ei õnnestunud laadida."
+    },
+    es: {
+      brand_sub: "Herramientas para operaciones de almacén",
+      lang_label: "Idioma",
+      nav_label: "Herramientas",
+      nav_menu: "Menú",
+      nav_picking: "Preparación",
+      nav_form: "Lista de control",
+      nav_abc: "ABC",
+      nav_inventory: "Inventario",
+      nav_locations: "Ubicaciones",
+      nav_layout: "Distribución",
+      nav_qr: "QR / Código de barras",
+      nav_inbound: "Entradas",
+      nav_outbound: "Salidas",
+      nav_mod: "MOD",
+      nav_timer: "Cronómetro",
+      remove: "Quitar",
+      close: "Cerrar",
+      no_rows: "Todavía no hay registros.",
+      choose_file: "Elegir archivo",
+      no_file: "Ningún archivo elegido",
+      install_app: "Instalar aplicación",
+      excel_loaded: "{n} filas cargadas desde Excel.",
+      excel_error: "No se pudo leer este archivo. Comprueba que sea un archivo Excel o CSV válido.",
+      xlsx_missing: "No se pudo cargar la biblioteca de Excel (xlsx.full.min.js)."
+    },
+    it: {
+      brand_sub: "Strumenti per le operazioni di magazzino",
+      lang_label: "Lingua",
+      nav_label: "Strumenti",
+      nav_menu: "Menu",
+      nav_picking: "Prelievo",
+      nav_form: "Checklist",
+      nav_abc: "ABC",
+      nav_inventory: "Inventario",
+      nav_locations: "Ubicazioni",
+      nav_layout: "Layout",
+      nav_qr: "QR / Codice a barre",
+      nav_inbound: "Ricevimento",
+      nav_outbound: "Spedizione",
+      nav_mod: "MOD",
+      nav_timer: "Cronometro",
+      remove: "Rimuovi",
+      close: "Chiudi",
+      no_rows: "Ancora nessuna voce.",
+      choose_file: "Scegli file",
+      no_file: "Nessun file scelto",
+      install_app: "Installa app",
+      excel_loaded: "{n} righe caricate da Excel.",
+      excel_error: "Impossibile leggere questo file. Verifica che sia un file Excel o CSV valido.",
+      xlsx_missing: "Impossibile caricare la libreria Excel (xlsx.full.min.js)."
     }
   };
 
@@ -120,6 +250,8 @@
     var nav = (navigator.language || 'en').toLowerCase();
     if (nav.indexOf('nl') === 0) return 'nl';
     if (nav.indexOf('hr') === 0 || nav.indexOf('bs') === 0 || nav.indexOf('sr') === 0) return 'hr';
+    var two = nav.slice(0, 2);
+    if (['pl', 'pt', 'et', 'es', 'it'].indexOf(two) > -1) return two;
     return 'en';
   }
 

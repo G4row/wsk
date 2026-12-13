@@ -20,7 +20,77 @@
     hr: { root: '[ ROOT ]', cv: '[ CV ]', title: 'ROOT', exit: 'Izlaz', skip: 'Dodirnite za prikaz svega', cmd: '> sudo wsk --source-code',
           total: 'Ukupno', sum: '{f} formula · {c} ćelija', cells: 'ćelija', menu: 'G4ROW izbornik',
           d: ['Ulaz robe (prijem)', 'Put-away i skladištenje', 'Inventar i kontrola zaliha', 'Upravljanje lokacijama', 'Picking i kontrola kvalitete', 'Upravljanje radom', 'Matični podaci artikala', 'Planiranje i slotting'],
-          c: { look: 'Pretraživanje i reference', logic: 'Logičke', math: 'Matematičke', text: 'Tekst' } }
+          c: { look: 'Pretraživanje i reference', logic: 'Logičke', math: 'Matematičke', text: 'Tekst' } },
+    pl: {
+      root: "[ ROOT ]",
+      cv: "[ CV ]",
+      title: "ROOT",
+      exit: "Wyjście",
+      skip: "Dotknij, aby pokazać wszystko",
+      cmd: "> sudo wsk --source-code",
+      total: "Razem",
+      sum: "{f} formuł · {c} komórek",
+      cells: "komórki",
+      menu: "Menu G4ROW",
+      d: ["Przyjęcie towaru","Rozmieszczenie i składowanie","Zapasy i kontrola stanów","Zarządzanie lokalizacjami","Kompletacja i kontrola jakości","Zarządzanie pracą","Dane podstawowe artykułów","Planowanie i slotting"],
+      c: {"look":"Wyszukiwanie i odwołania","logic":"Logiczne","math":"Matematyczne","text":"Tekstowe"}
+    },
+    pt: {
+      root: "[ ROOT ]",
+      cv: "[ CV ]",
+      title: "ROOT",
+      exit: "Sair",
+      skip: "Toque para mostrar tudo",
+      cmd: "> sudo wsk --source-code",
+      total: "Total",
+      sum: "{f} fórmulas · {c} células",
+      cells: "células",
+      menu: "Menu G4ROW",
+      d: ["Receção de mercadorias","Arrumação e armazenagem","Inventário e controlo de stock","Gestão de localizações","Separação e controlo de qualidade","Gestão de mão de obra","Dados mestre de artigos","Planeamento e slotting"],
+      c: {"look":"Pesquisa e referência","logic":"Lógicas","math":"Matemática e trigonometria","text":"Texto"}
+    },
+    et: {
+      root: "[ ROOT ]",
+      cv: "[ CV ]",
+      title: "ROOT",
+      exit: "Välju",
+      skip: "Puuduta, et kõike näidata",
+      cmd: "> sudo wsk --source-code",
+      total: "Kokku",
+      sum: "{f} valemit · {c} lahtrit",
+      cells: "lahtrit",
+      menu: "G4ROW menüü",
+      d: ["Kauba vastuvõtt","Paigutamine ja ladustamine","Laoseis ja varude kontroll","Asukohtade haldus","Komplekteerimine ja kvaliteedikontroll","Tööjõu haldus","Kauba põhiandmed","Planeerimine ja slottimine"],
+      c: {"look":"Otsing ja viited","logic":"Loogika","math":"Matemaatika ja trigonomeetria","text":"Tekst"}
+    },
+    es: {
+      root: "[ ROOT ]",
+      cv: "[ CV ]",
+      title: "ROOT",
+      exit: "Salir",
+      skip: "Toca para mostrarlo todo",
+      cmd: "> sudo wsk --source-code",
+      total: "Total",
+      sum: "{f} fórmulas · {c} celdas",
+      cells: "celdas",
+      menu: "Menú G4ROW",
+      d: ["Entradas (recepción de mercancía)","Ubicación y almacenaje","Inventario y control de stock","Gestión de ubicaciones","Preparación y control de calidad","Gestión de personal","Datos maestros de artículos","Planificación y slotting"],
+      c: {"look":"Búsqueda y referencia","logic":"Lógicas","math":"Matemáticas y trigonometría","text":"Texto"}
+    },
+    it: {
+      root: "[ ROOT ]",
+      cv: "[ CV ]",
+      title: "ROOT",
+      exit: "Esci",
+      skip: "Tocca per mostrare tutto",
+      cmd: "> sudo wsk --source-code",
+      total: "Totale",
+      sum: "{f} formule · {c} celle",
+      cells: "celle",
+      menu: "Menu G4ROW",
+      d: ["Ricevimento merci","Stoccaggio e immagazzinamento","Inventario e controllo scorte","Gestione ubicazioni","Prelievo e controllo qualità","Gestione del personale","Anagrafica articoli","Pianificazione e slotting"],
+      c: {"look":"Ricerca e riferimento","logic":"Logiche","math":"Matematiche e trigonometriche","text":"Testo"}
+    }
   };
 
   /* department → category → [formula, cells]  (plain arithmetic and simple references left out) */
@@ -39,7 +109,7 @@
   ];
 
   function tx() { var l = (window.WSK && WSK.getLang()) || 'en'; return L[l] || L.en; }
-  function fmt(n) { return Number(n).toLocaleString({ en: 'en-GB', nl: 'nl-NL', hr: 'hr-HR' }[(window.WSK && WSK.getLang()) || 'en']); }
+  function fmt(n) { return Number(n).toLocaleString({ en: 'en-GB', nl: 'nl-NL', hr: 'hr-HR', pl: 'pl-PL', pt: 'pt-PT', et: 'et-EE', es: 'es-ES', it: 'it-IT' }[(window.WSK && WSK.getLang()) || 'en']); }
   function still() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
 
   // index.html has its own stylesheet (no style.css), so everything ROOT needs is here
