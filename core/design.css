@@ -1,0 +1,78 @@
+/* =====================================================================
+   WSK Toolbox — Graphite and Paper for pages written for Matrix.
+   Added by core/design.js (data-auto) when the design is not Matrix. The script also swaps the
+   Matrix colours and fonts written in the page's own styles, inline styles, SVG and canvas.
+   Here: the colour tokens every WSK page uses, and the calm look (no glow, no scanlines, sans, rounded).
+   Rules start with html[data-theme=…]: stronger than :root and single classes, weaker than the
+   page's own two-class rules, so segmented buttons and the like keep their shape.
+   ===================================================================== */
+@font-face {
+  font-family: "WSK Calm Display";
+  src: local("Inter SemiBold"), local("Inter-SemiBold"), local("Segoe UI Semibold"), local("Roboto Medium"), local("Roboto-Medium"),
+       local("Inter"), local("Segoe UI"), local("Roboto"), local("DejaVu Sans"), local("Arial");
+  size-adjust: 74%;
+}
+html[data-theme="graphite"] {
+  color-scheme: dark;
+  --accent: #7cc49d; --accent-soft: #a6d9bd; --primary: #7cc49d; --success: #7cc49d;
+  --bg: #1b1e23; --panel: #22262c; --panel-2: #282d34; --hover: #2c3239;
+  --line: #3a4049; --line-dim: #2e333a;
+  --text: #d6dae0; --soft: #bcc2ca; --text-soft: #bcc2ca; --muted: #8e96a1; --text-muted: #8e96a1; --white: #f2f4f6; --off: #8e96a1;
+  --danger: #e07d72; --warn: #d8b45f;
+  --st-done: #7cc49d; --st-part: #d8b45f; --st-no: #e07d72; --st-pick: #8ab4d8;
+  --wskd-sh: 0 1px 2px rgba(0,0,0,.25); --wskd-pop: 0 10px 30px rgba(0,0,0,.45);
+}
+html[data-theme="paper"] {
+  color-scheme: light;
+  --accent: #26704b; --accent-soft: #3f8f66; --primary: #26704b; --success: #26704b;
+  --bg: #eeebe5; --panel: #f8f6f2; --panel-2: #f1eee8; --hover: #e9e5dd;
+  --line: #ccc6bb; --line-dim: #e0dbd2;
+  --text: #1e1d1b; --soft: #3e3c38; --text-soft: #3e3c38; --muted: #68655e; --text-muted: #68655e; --white: #111110; --off: #7a776f;
+  --danger: #b23b2b; --warn: #8f6300;
+  --st-done: #26704b; --st-part: #8f6300; --st-no: #b23b2b; --st-pick: #2b679c;
+  --wskd-sh: 0 1px 3px rgba(60,50,30,.08); --wskd-pop: 0 10px 30px rgba(60,50,30,.16);
+}
+html:is([data-theme="graphite"], [data-theme="paper"]) {
+  --mono: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "DejaVu Sans", sans-serif;
+  --display: "WSK Calm Display", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* no terminal effects */
+html:is([data-theme="graphite"], [data-theme="paper"]) body::after,
+html:is([data-theme="graphite"], [data-theme="paper"]) :where(#rain, .rain, canvas.rain, .don-rain) { display: none !important; }
+html:is([data-theme="graphite"], [data-theme="paper"]) * { text-shadow: none !important; }
+html:is([data-theme="graphite"], [data-theme="paper"]) :where(.cursor, .page-hero h1)::after { display: none !important; }
+html:is([data-theme="graphite"], [data-theme="paper"]) span.cursor:empty { display: none !important; }
+html:is([data-theme="graphite"], [data-theme="paper"]) body { letter-spacing: 0; }
+html:is([data-theme="graphite"], [data-theme="paper"]) ::selection { background: var(--accent); color: var(--bg); }
+
+/* shapes: rounded controls and boxes (the page's own two-class rules still win) */
+html:is([data-theme="graphite"], [data-theme="paper"]) :where(button, input, select, textarea, .btn):not(:where(#wskt-bar *, #wskt-dlg *, .wskd-pick *)) { border-radius: 7px; }
+html:is([data-theme="graphite"], [data-theme="paper"]) :where(.card, .panel, .box, .kpi, .modal, .toast, .tile, .stat, dialog):not(:where(#wskt-bar *, #wskt-dlg, #wskt-dlg *)) { border-radius: 10px; }
+html:is([data-theme="graphite"], [data-theme="paper"]) :where(.card, .panel, .box, .kpi) { box-shadow: var(--wskd-sh); }
+html:is([data-theme="graphite"], [data-theme="paper"]) :where(dialog, .modal, .menu, .dropdown, .don-menu) { box-shadow: var(--wskd-pop); }
+html:is([data-theme="graphite"], [data-theme="paper"]) :where(dialog)::backdrop { background: rgba(10,12,14,.6); }
+html[data-theme="paper"] :where(dialog)::backdrop { background: rgba(40,36,28,.4); }
+html:is([data-theme="graphite"], [data-theme="paper"]) :where(input, select, textarea):focus { box-shadow: 0 0 0 1px var(--accent); }
+
+/* toolbox sign-in and modules list (core/theme.css) */
+html:is([data-theme="graphite"], [data-theme="paper"]) .ibtn { background: var(--panel); border-radius: 8px; color: var(--soft); }
+html:is([data-theme="graphite"], [data-theme="paper"]) .ibtn:hover { background: var(--hover); }
+html:is([data-theme="graphite"], [data-theme="paper"]) .ibtn.donate,
+html:is([data-theme="graphite"], [data-theme="paper"]) .ibtn.donate[aria-expanded="true"] { box-shadow: none; }
+html:is([data-theme="graphite"], [data-theme="paper"]) .don-sign { color: var(--accent); }
+html:is([data-theme="graphite"], [data-theme="paper"]) .panel { background: var(--panel); border-color: var(--line-dim); }
+html:is([data-theme="graphite"], [data-theme="paper"]) .btn.primary { font-weight: 600; letter-spacing: .04em; }
+html[data-theme="paper"] .btn.primary { background: #1f2421; border-color: #1f2421; color: #f8f6f2; }
+html[data-theme="paper"] .btn.primary:hover { background: #333a35; border-color: #333a35; color: #f8f6f2; }
+html:is([data-theme="graphite"], [data-theme="paper"]) .kicker { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; color: var(--muted); }
+html:is([data-theme="graphite"], [data-theme="paper"]) .langs { border-radius: 10px; overflow: hidden; background: var(--panel); }
+html:is([data-theme="graphite"], [data-theme="paper"]) .langs button { border-radius: 0; color: var(--text); font-weight: 600; letter-spacing: .04em; }
+html:is([data-theme="graphite"], [data-theme="paper"]) .langs button:hover { background: var(--hover); color: var(--text); }
+html:is([data-theme="graphite"], [data-theme="paper"]) .langs button[aria-pressed="true"] { background: #33503f; border-color: #4a6e58; color: #e9f6ef; }
+html[data-theme="paper"] .langs button[aria-pressed="true"] { background: #dcebe1; border-color: #9cc4ad; color: #174a32; }
+html:is([data-theme="graphite"], [data-theme="paper"]) .apps a { border-radius: 12px; }
+.corner-d { right: calc(68px + var(--safe-r, 0px)); }
+#btnInstall[hidden] ~ .corner-d { right: calc(12px + var(--safe-r, 0px)); }
+.corner-d .wskd-pick .wskd-ib { width: 44px; height: 44px; }
+.corner-d .wskd-pick .wskd-ib svg { width: 20px; height: 20px; }
